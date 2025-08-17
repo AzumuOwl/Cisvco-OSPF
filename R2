@@ -1,0 +1,20 @@
+conf t
+interface e0/0
+ ip address 192.168.1.2 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+
+interface e0/2
+ ip address 192.168.1.6 255.255.255.252
+ ip ospf cost 100
+ no shutdown
+
+interface e0/1
+ ip address 192.168.4.1 255.255.255.0
+ no shutdown
+
+router ospf 1
+ router-id 2.2.2.2
+ network 192.168.1.0 0.0.0.3 area 0
+ network 192.168.1.4 0.0.0.3 area 0
+ network 192.168.4.0 0.0.0.255 area 0
